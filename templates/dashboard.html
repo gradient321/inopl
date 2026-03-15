@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Аналитика</title>
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net"></script>
+    <style>
+        body { zoom: 1.2; background-color: #f0f2f5; } /* Чуть меньше зум, чтобы влезли графики */
+        .chart-container { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary mb-4 p-3">
+        <div class="container">
+            <span class="navbar-brand">Аналитическая панель</span>
+            <a href="/login" class="btn btn-light">Выход</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card mb-5 shadow-sm">
+            <div class="card-body p-4">
+                <h4>Загрузить данные</h4>
+                <div class="d-flex gap-2">
+                    <input type="file" class="form-control form-control-lg" id="dataset">
+                    <button class="btn btn-primary btn-lg" onclick="alert('Данные загружены!')">Загрузить</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-md-6"><div class="chart-container"><canvas id="accChart"></canvas></div></div>
+            <div class="col-md-6"><div class="chart-container"><canvas id="distChart"></canvas></div></div>
+            <div class="col-md-6"><div class="chart-container"><canvas id="testAccChart"></canvas></div></div>
+            <div class="col-md-6"><div class="chart-container"><canvas id="top5Chart"></canvas></div></div>
+        </div>
+    </div>
+
+    <script>
+        // Код графиков остается прежним, Chart.js сам подстроится под размер блоков
+        new Chart(document.getElementById('accChart'), { type: 'line', data: { labels:, datasets: [{label: 'Accuracy', data: [0.5, 0.7, 0.85, 0.88, 0.92], borderColor: '#0d6efd'}] } });
+        new Chart(document.getElementById('distChart'), { type: 'bar', data: { labels: ['Ацтеки', 'Майя', 'Инки'], datasets: [{label: 'Кол-во', data:, backgroundColor: '#198754'}] } });
+        new Chart(document.getElementById('testAccChart'), { type: 'bar', indexAxis: 'y', data: { labels: ['Объект 1', 'Объект 2', 'Объект 3'], datasets: [{label: 'Точность', data: [0.98, 0.45, 0.88], backgroundColor: '#ffc107'}] } });
+        new Chart(document.getElementById('top5Chart'), { type: 'pie', data: { labels: ['A','B','C','D','E'], datasets: [{data:, backgroundColor: ['#0d6efd','#6610f2','#6f42c1','#d63384','#dc3545']}] } });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Авторизация</title>
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            zoom: 2.0; /* Увеличение в 2 раза */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: sans-serif;
+        }
+
+        .login-card {
+            width: 450px;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            width: 100px;
+            min-width: 100px;
+            margin-bottom: 0;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .form-control {
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2 class="text-center mb-4">Вход</h2>
+
+        <form method="POST" autocomplete="off">
+
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" name="username" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary w-100 py-2">Войти</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
